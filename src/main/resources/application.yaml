@@ -1,3 +1,9 @@
 spring:
   application:
     name: activity-evaluation
+  datasource:
+    url: jdbc:postgresql://localhost:55432/activity_eval
+    username: activity
+    password: activity
+  flyway:
+    enabled: true

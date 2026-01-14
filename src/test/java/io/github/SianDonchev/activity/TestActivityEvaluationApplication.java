@@ -1,4 +1,4 @@
-package io.github.SianDonchev.activity_evaluation;
+package io.github.SianDonchev.activity;
 
 import org.springframework.boot.SpringApplication;
 
