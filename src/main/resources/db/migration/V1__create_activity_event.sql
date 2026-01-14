@@ -1,15 +1,25 @@
-CREATE TABLE activity_event (
-    id          uuid PRIMARY KEY,
-    user_id     uuid NOT NULL,
-    type        varchar(32) NOT NULL,
-    occurred_on date NOT NULL,
-    details     jsonb NOT NULL DEFAULT '{}'::jsonb,
-    created_at  timestamptz NOT NULL DEFAULT now()
+CREATE TABLE IF NOT EXISTS activity_event (
+    event_id UUID PRIMARY KEY,
+    user_id UUID NOT NULL,
+
+    occurred_at TIMESTAMPTZ NOT NULL,
+    day DATE NOT NULL,
+
+    type VARCHAR(32) NOT NULL,
+    training_type VARCHAR(32),
+
+    duration_minutes INTEGER,
+    intensity INTEGER,
+
+    notes TEXT,
+    source VARCHAR(32) NOT NULL DEFAULT 'MANUAL',
+
+    created_at TIMESTAMPTZ NOT NULL,
+    version INTEGER NOT NULL DEFAULT 0
 );
 
--- Optional: for v1 "one daily event per user"
-CREATE UNIQUE INDEX ux_activity_event_user_day
-ON activity_event(user_id, occurred_on);
+CREATE INDEX IF NOT EXISTS idx_activity_event_user_day
+    ON activity_event (user_id, day);
 
-CREATE INDEX ix_activity_event_user_occurred_on
-ON activity_event(user_id, occurred_on);
+CREATE INDEX IF NOT EXISTS idx_activity_event_user_occurred_at
+    ON activity_event (user_id, occurred_at);
